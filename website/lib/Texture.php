@@ -7,6 +7,9 @@ class Texture
     public string $filename;
     public int $width;
     public int $height;
+    /**
+     * @var Color[][]
+     */
     public array $data;
 
     public function __construct(string $filename)
@@ -34,6 +37,5 @@ class Texture
             }
         }
 
-        imagedestroy($image);
     }
 }

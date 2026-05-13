@@ -230,8 +230,6 @@ class Engine3d
 
         header('Content-type: image/jpg');
         imagejpeg($tmp, null, $quality);
-        imagedestroy($this->img);
-        imagedestroy($tmp);
     }
 
     protected function setTimer(): void

@@ -22,23 +22,33 @@ class Object3d
     public array $pt2d;
     public int   $ptCount;
 
+    /**
+     * @var array[]
+     */
     public array $faceList;
+
+    /**
+     * @var array[]
+     */
     public array $faceInfo;
     public int   $faceCount;
 
+    /**
+     * @var Texture[]
+     */
     public array $textureList;
 
     public function __construct(string $name)
     {
         $this->name = $name;
-        $this->ptOriginal = array();
-        $this->pt3d = array();
-        $this->pt2d = array();
+        $this->ptOriginal = [];
+        $this->pt3d = [];
+        $this->pt2d = [];
         $this->ptCount = 0;
-        $this->faceList = array();
-        $this->faceInfo = array();
+        $this->faceList = [];
+        $this->faceInfo = [];
         $this->faceCount = 0;
-        $this->textureList = array();
+        $this->textureList = [];
     }
 
     public function textureAdd(Texture $texture): self
@@ -323,7 +333,7 @@ class Object3d
         $yMin = $pt1[IY];
         $yMax = max($pt2[IY], $pt3[IY]);
 
-        $dt12 = array();
+        $dt12 = [];
         $dt12[IX] = $pt2[IX]-$pt1[IX];
         $dt12[IY] = $pt2[IY]-$pt1[IY];
         $dt12[IR] = $pt2[IR]-$pt1[IR];
@@ -332,7 +342,7 @@ class Object3d
         $dt12[IU] = $pt2[IU]-$pt1[IU];
         $dt12[IV] = $pt2[IV]-$pt1[IV];
 
-        $dt23 = array();
+        $dt23 = [];
         $dt23[IX] = $pt3[IX]-$pt2[IX];
         $dt23[IY] = $pt3[IY]-$pt2[IY];
         $dt23[IR] = $pt3[IR]-$pt2[IR];
@@ -341,7 +351,7 @@ class Object3d
         $dt23[IU] = $pt3[IU]-$pt2[IU];
         $dt23[IV] = $pt3[IV]-$pt2[IV];
 
-        $dt13 = array();
+        $dt13 = [];
         $dt13[IX] = $pt3[IX]-$pt1[IX];
         $dt13[IY] = $pt3[IY]-$pt1[IY];
         $dt13[IR] = $pt3[IR]-$pt1[IR];
@@ -351,7 +361,7 @@ class Object3d
         $dt13[IV] = $pt3[IV]-$pt1[IV];
 
         for ($ly = $yMin; $ly <= $yMax; $ly++) {
-            $lt0 = array();
+            $lt0 = [];
             if ($ly <= $pt2[IY]) {
                 $al = ($dt12[IY]) ? ($ly - $pt1[IY]) / $dt12[IY] : 0.;
 
@@ -419,7 +429,7 @@ class Object3d
             $lt0[IV] = $lt0[IV] * $texture->height / $lt0[IZ];
             $lt1[IV] = $lt1[IV] * $texture->height / $lt1[IZ];
 
-            $dt = array();
+            $dt = [];
             $dt[IR] = $lt1[IR] - $lt0[IR];
             $dt[IG] = $lt1[IG] - $lt0[IG];
             $dt[IB] = $lt1[IB] - $lt0[IB];
@@ -490,7 +500,7 @@ class Object3d
         $dt13[IB] = $pt3[IB] - $pt1[IB];
 
         for ($ly = $yMin; $ly <= $yMax; $ly++) {
-            $lt0 = array();
+            $lt0 = [];
             if ($ly <= $pt2[IY]) {
                 $al = ($dt12[IY]) ? ($ly - $pt1[IY]) / $dt12[IY] : 0.;
 
@@ -545,7 +555,7 @@ class Object3d
             $xMin = floor($lt0[IX]);
             $xMax = floor($lt1[IX]);
 
-            $dt = array();
+            $dt = [];
             $dt[IR] = $lt1[IR] - $lt0[IR];
             $dt[IG] = $lt1[IG] - $lt0[IG];
             $dt[IB] = $lt1[IB] - $lt0[IB];

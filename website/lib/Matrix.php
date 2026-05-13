@@ -4,7 +4,14 @@ declare(strict_types=1);
 
 class Matrix
 {
+    /**
+     * @var float[][]
+     */
     public array $v;
+
+    /**
+     * @var float[][][]
+     */
     private array $stack;
 
     public function __construct()

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 const PI_180 = M_PI / 180.0;
 
 const U = 0;
